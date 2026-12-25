@@ -1,0 +1,20 @@
+# Virtual environment
+my_venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local database
+db.sqlite3
+
+# Collected static files
+staticfiles/
+
+# Secrets
+.env
+
+# Editor and system files
+.vscode/
+Thumbs.db

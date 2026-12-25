@@ -1,0 +1,18 @@
+{% extends "main/layout.html" %}
+{% load static %}
+
+{% block body %}
+
+
+<main class="home-center">
+  <img src="{% static 'images/felix.jpg' %}" alt="Felix Juma">
+
+  <div class="home-text">
+    <p>{{ title }}</p>
+    <h1>{{ name|upper }}</h1>
+    <p>{{ proffesion }}</p>
+    <a href="{% url 'main:about' %}">More</a>
+  </div>
+</main>
+
+{% endblock body %}

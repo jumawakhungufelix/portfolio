@@ -1,0 +1,28 @@
+{% extends "main/layout.html" %}
+
+{% block body %}
+
+<main class="about-page">
+  <div class="about-container">
+
+    <section class="glass-panel">
+      <h1 class="section-title">{{ title }}</h1>
+      <p class="about-text">{{ description }}</p>
+      <a href="{% url 'main:home' %}" class="about-button">Home</a>
+    </section>
+
+    <section class="glass-panel">
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills-grid">
+        {% for skill in skills %}
+          <li class="skill-item">{{ skill }}</li>
+        {% empty %}
+          <li class="skills-empty">No skills available</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+{% endblock body %}

@@ -1,0 +1,42 @@
+{% extends "main/layout.html" %}
+
+{% block body %}
+
+<main class="contact-page">
+  <div class="glass-panel contact-card">
+    <h1 class="section-title">Get in Touch</h1>
+    <p class="contact-intro">Fill out the form below to send a message.</p>
+
+    <form class="contact-form" action="" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}<span class="required">*</span>{% endif %}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <div class="field-help">{{ field.help_text }}</div>
+          {% endif %}
+
+          {% for error in field.errors %}
+            <div class="field-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="contact-button">Send message</button>
+
+      {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %}">{{ message }}</div>
+{% endfor %}
+    </form>
+  </div>
+</main>
+
+{% endblock body %}

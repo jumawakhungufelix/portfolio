@@ -1,0 +1,27 @@
+{% extends "main/layout.html" %}
+{% load static %}
+
+{% block body %}
+
+<main class="projects-page">
+  <div class="projects-container">
+    <h1 class="projects-title">Projects</h1>
+
+    <section class="projects-grid">
+      {% for project in projects %}
+        <article class="project-card">
+          <h2>{{ project.title }}</h2>
+          <p>{{ project.description|default:'No description provided' }}</p>
+       {% if project.reference %}
+  <a href="{{ project.reference }}" class="about-button" target="_blank" rel="noopener">View code</a>
+{% endif %}
+         
+        </article>
+      {% empty %}
+        <p class="projects-empty">No projects available</p>
+      {% endfor %}
+    </section>
+  </div>
+</main>
+
+{% endblock body %}
