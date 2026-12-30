@@ -2,7 +2,31 @@
 
 {% block body %}
 
-<main class="contact-page">
+<main class="contact-page flex-column gap-4">
+  <div class="glass-panel contact-card p-3">
+  <div class="row g-3">
+    <div class="col-12 col-sm-6">
+      <a class="btn btn-outline-info w-100 h-100 text-start text-break" href="mailto:{{ email_address }}">
+        <small class="d-block fw-bold">Email</small>{{ email_address }}
+      </a>
+    </div>
+    <div class="col-12 col-sm-6">
+      <a class="btn btn-outline-info w-100 h-100 text-start" href="{{ linkedin }}" target="_blank" rel="noopener">
+        <small class="d-block fw-bold">LinkedIn</small>View profile
+      </a>
+    </div>
+    <div class="col-12 col-sm-6">
+      <a class="btn btn-outline-info w-100 h-100 text-start" href="{{ github }}" target="_blank" rel="noopener">
+        <small class="d-block fw-bold">GitHub</small>View my code
+      </a>
+    </div>
+    <div class="col-12 col-sm-6">
+      <a class="btn btn-outline-info w-100 h-100 text-start text-break" href="tel:{{ phone }}">
+        <small class="d-block fw-bold">Phone</small>{{ phone }}
+      </a>
+    </div>
+  </div>
+</div>
   <div class="glass-panel contact-card">
     <h1 class="section-title">Get in Touch</h1>
     <p class="contact-intro">Fill out the form below to send a message.</p>

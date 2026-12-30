@@ -55,8 +55,21 @@ def contacts(request):
                 messages.error(request, "Message not sent. Please try again.")
     else:
         form = Contact()
+        
+    email_address = 'felixwakhungujuma@gmail.com'
+    phone = '+25479437413'
+    linkedin = 'https://www.linkedin.com/in/felix-juma-b9abb4249/'
+    github = 'https://github.com/jumawakhungufelix'
+    
+    
 
-    return render(request, 'main/contacts.html', {'form': form})
+    return render(request, 'main/contacts.html', {
+        'form': form,
+        'email_address': email_address,
+        'linkedin': linkedin,
+        'github': github,
+        'phone': phone
+        })
 
 def projects(request):
     project_list = [
